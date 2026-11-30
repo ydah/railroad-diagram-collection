@@ -2,6 +2,15 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
+test("both catalogs link to MySQL statement diagrams", async ({ page }) => {
+  for (const home of ["/", "/ja/"]) {
+    await page.goto(home);
+    await page.getByRole("link", { name: "MySQL", exact: true }).click();
+    await page.locator('.toc-rules a[href="#r-select_stmt"]').click();
+    await expect(page.locator("#r-select_stmt .diagram-scroll > svg:not([data-placeholder])")).toBeVisible();
+  }
+});
+
 test("native rule links preserve browser history", async ({ page }) => {
   await page.goto("/php/8.5/#r-start");
   const link = page.locator("#r-start a.rr-nt").first();
@@ -129,7 +138,7 @@ test("preview server honors gzip negotiation", async ({ request }) => {
   expect((await request.get("/", { headers: { "Accept-Encoding": "gzip;q=0" } })).headers()["content-encoding"]).toBeUndefined();
 });
 
-for (const path of ["/", "/ruby/4.0/", "/php/8.5/", "/perl/5.44/", "/java/2026-09/", "/go/2026-06/", "/jq/1.8.2/", "/postgresql/18/", "/mruby/4.0/", "/php/diff/8.4...8.5/"]) {
+for (const path of ["/", "/ruby/4.0/", "/php/8.5/", "/perl/5.44/", "/java/2026-09/", "/go/2026-06/", "/jq/1.8.2/", "/postgresql/18/", "/mysql/8.4/", "/mruby/4.0/", "/php/diff/8.4...8.5/"]) {
   test(`axe and local-only requests: ${path}`, async ({ page }) => {
     test.setTimeout(600_000);
     const external = [];

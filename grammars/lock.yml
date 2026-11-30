@@ -143,3 +143,12 @@ go:
     prepared_sha256: ae4a1ad158cbb5bed13a6872df5292f68a088632d115d173b825a9af1a9b143f
     committed_at: '2026-02-08T10:44:03-07:00'
     fetched_at: '2026-09-30T06:00:03Z'
+mysql:
+  '8.4':
+    repo: https://github.com/mysql/mysql-server.git
+    ref: mysql-8.4.0
+    commit: dc86e412f18b36ce271f791026714e8caa0ec919
+    sha256: '09c33e9144fdd95d73f4a864a55baa1e3002ce6769ae1057cc06240ab70cee74'
+    prepared_sha256: f02a574f98d333b7d77a7cd63422862a6d25785f5f699a012d3c5a04135bf0d4
+    committed_at: '2024-04-10T08:20:46+02:00'
+    fetched_at: '2026-11-30T22:40:23Z'

@@ -11,6 +11,7 @@ A searchable, bilingual reference for parser grammars, with native rule links, r
 | Perl | 5.44, 5.42 | Lrama / `perly.y` |
 | jq | 1.8.2, 1.8.1, 1.7.1 | GNU Bison report |
 | PostgreSQL | 18, 17 | GNU Bison report |
+| MySQL | 8.4 | GNU Bison report |
 | mruby | 4.0, 3.4 | Lrama / `parse.y` |
 | Java | September and July 2026 snapshots | ANTLR4 / grammars-v4 |
 | Go | June and February 2026 snapshots | ANTLR4 / grammars-v4 |
@@ -19,7 +20,7 @@ Java/Go dates identify grammar snapshots, not language releases. Parser producti
 
 ## Build and preview
 
-Use Ruby 3.4+, Bundler, and Git. Node.js 24 is needed for browser checks, GNU Bison 3 for regenerating jq/PostgreSQL IR, and Docker for checking examples.
+Use Ruby 3.4+, Bundler, and Git. Node.js 24 is needed for browser checks, GNU Bison 3 for regenerating jq, PostgreSQL, and MySQL IR, and Docker for checking examples.
 
 ```sh
 bundle install
