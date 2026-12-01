@@ -27,7 +27,6 @@ module Rdc
       def slug(name) = Slug.rule(name)
       def term_slug(name) = Slug.terminal(name)
       def canonical = SITE_URL + "/" + (@canonical_path || @path.delete_suffix("index.html"))
-      def source_url(page) = page.language.repo.delete_suffix(".git") + "/blob/" + page.ir.fetch("source").fetch("commit") + "/" + page.language.grammar
       def rule_link(name, prefix = "") = %(<a href="#{h(prefix)}##{slug(name)}">#{h(name)}</a>)
       def links(names, prefix = "") = names.map { |name| rule_link(name, prefix) }.join(" › ")
       def bnf(rule)
@@ -81,7 +80,7 @@ module Rdc
         data = { "@context" => "https://schema.org", "@type" => "WebPage", "name" => @title,
                  "description" => @description, "url" => canonical, "inLanguage" => @locale }
         if @page
-          data["mainEntity"] = { "@type" => "Dataset", "name" => @title + " parser grammar", "license" => @page.language.license.fetch("url"), "isBasedOn" => source_url(@page) }
+          data["mainEntity"] = { "@type" => "Dataset", "name" => @title + " parser grammar", "license" => @page.language.license.fetch("url"), "isBasedOn" => @page.source_url }
         end
         JSON.generate(data).gsub("<", "\\u003c")
       end

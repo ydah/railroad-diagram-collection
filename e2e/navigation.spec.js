@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
+import { crc32 } from "node:zlib";
 
 test("both catalogs link to MySQL statement diagrams", async ({ page }) => {
   for (const home of ["/", "/ja/"]) {
@@ -132,6 +133,51 @@ test("preview, shortcuts and standalone image exports work under the content pol
   }
   expect(errors).toEqual([]);
 });
+
+for (const [route, language, version, rule, license] of [
+  ["/ja/mysql/8.4/raw/", "mysql", "8.4", "select_stmt", "LICENSE.upstream"],
+  ["/php/8.5/", "php", "8.5", "start", "LICENSE.upstream"],
+  ["/postgresql/17/", "postgresql", "17", "SelectStmt", "17/LICENSE.upstream"],
+  ["/go/", "go", "2026-06", "sourceFile", "LICENSE.upstream"],
+  ["/java/2026-07/", "java", "2026-07", "compilationUnit", "LICENSE.upstream"],
+  ["/jq/1.7.1/", "jq", "1.7.1", "TopLevel", "1.7.1/LICENSE.upstream"],
+  ["/mruby/4.0/", "mruby", "4.0", "program", "LICENSE.upstream"],
+  ["/perl/5.44/", "perl", "5.44", "grammar", "LICENSE.upstream"],
+  ["/ruby/3.4/", "ruby", "3.4", "program", "LICENSE.upstream"],
+]) {
+  test(`downloaded images carry the upstream source and license at ${route}`, async ({ page }) => {
+    await page.goto(`${route}#r-${rule}`);
+    const ir = JSON.parse(await readFile(`data/${language}/${version}.json`, "utf8"));
+    const source = `${ir.source.repo.replace(/\.git$/, "")}/blob/${ir.source.commit}/${ir.source.path}`;
+    for (const format of ["svg", "png"]) {
+      const pending = page.waitForEvent("download");
+      await page.locator(`#r-${rule} [data-action="${format}"]`).click();
+      const download = await pending;
+      expect(download.suggestedFilename()).toBe(`r-${rule}.${format}`);
+      const file = await readFile(await download.path());
+      let notice;
+      if (format === "svg") {
+        notice = await page.evaluate((xml) =>
+          new DOMParser().parseFromString(xml, "image/svg+xml").querySelector("svg > metadata")?.textContent,
+          file.toString("utf8"));
+      } else {
+        for (let offset = 8; offset < file.length; ) {
+          const length = file.readUInt32BE(offset);
+          const type = file.toString("ascii", offset + 4, offset + 8);
+          const end = offset + 8 + length;
+          if (type === "iTXt" && file.toString("ascii", offset + 8, offset + 17) === "Copyright") {
+            expect(file.readUInt32BE(end)).toBe(crc32(file.subarray(offset + 4, end)));
+            expect(file.subarray(offset + 17, offset + 22)).toEqual(Buffer.alloc(5));
+            notice = file.toString("utf8", offset + 22, end);
+          }
+          offset = end + 4;
+        }
+      }
+      expect(notice).toContain(source);
+      expect(notice).toContain(await readFile(`grammars/${language}/${license}`, "utf8"));
+    }
+  });
+}
 
 test("preview server honors gzip negotiation", async ({ request }) => {
   expect((await request.get("/", { headers: { "Accept-Encoding": "gzip" } })).headers()["content-encoding"]).toBe("gzip");

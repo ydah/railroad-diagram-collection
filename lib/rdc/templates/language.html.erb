@@ -14,16 +14,16 @@
   <% end %>
   </ul>
 </nav>
-<main id="main">
+<main id="main" data-export-notice="<%= h(@root + @page.notice_path) %>">
   <h1><%= h(@page.language.name) %> <%= h(@page.version.id) %></h1>
   <nav class="version-nav" aria-label="<%= t('versions') %>">
     <% @builder.pages.select { |page| page.language.id == @page.language.id }.each do |page| %><a href="<%= url("#{page.language.id}/#{page.version.id}/#{@raw ? 'raw/' : ''}") %>" data-preserve-hash<%= page == @page ? ' aria-current="page"' : '' %>><%= h(page.version.id) %></a> <% end %>
     <a href="<%= url("#{@page.language.id}/changelog/") %>"><%= t('changelog') %></a>
     <a href="<%= url("#{@page.language.id}/#{@page.version.id}/terminals/") %>"><%= t('terminals') %></a>
   </nav>
-  <p class="source"><%= t('source') %>: <a href="<%= h(source_url(@page)) %>"><%= h(@page.language.grammar) %> @ <%= h(@page.version.ref) %></a> (<%= @page.ir.dig('source', 'commit')[0, 7] %>) / <%= h(@page.ir.dig('generator', 'frontend')) %> <%= h(@page.ir.dig('generator', 'tool_version')) %> / <%= h(@page.ir.dig('source', 'committed_at')[0, 10]) %></p>
+  <p class="source"><%= t('source') %>: <a href="<%= h(@page.source_url) %>"><%= h(@page.language.grammar) %> @ <%= h(@page.version.ref) %></a> (<%= @page.ir.dig('source', 'commit')[0, 7] %>) / <%= h(@page.ir.dig('generator', 'frontend')) %> <%= h(@page.ir.dig('generator', 'tool_version')) %> / <%= h(@page.ir.dig('source', 'committed_at')[0, 10]) %></p>
   <% Array(@page.language.notes).each do |note| %><p class="note"><%= h(t(note)) %></p><% end %>
-  <p><a href="<%= h(@page.language.license['url']) %>"><%= h(@page.language.license['name']) %></a></p>
+  <p><a href="<%= h(@page.language.license['url']) %>"><%= h(@page.language.license['name']) %></a> / <a href="<%= h(@root + @page.notice_path) %>.txt"><%= t('license_text') %></a></p>
   <%= template('search') %>
   <div class="view-options">
     <a href="<%= url("#{@page.language.id}/#{@page.version.id}/") %>" data-preserve-hash<%= @raw ? '' : ' aria-current="page"' %>><%= t('readable') %></a>

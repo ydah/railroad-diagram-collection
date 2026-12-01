@@ -37,7 +37,7 @@ The weekly workflow detects stable releases for tagged sources and opens a PR wi
 
 `bundle exec exe/rdc new-lang <id>` creates a starter entry. Fill in the source, grammar path, sparse paths, frontend, start rule, version, and verified file-level license. Preparation commands are argument arrays; `{root}` refers to a checked-in script.
 
-Add metadata, examples keyed by real rule names, and an attributed `LICENSE.upstream` copy. Reuse an adapter when possible. New adapters need input fixtures, expected IR, and explicit rejection of unsupported syntax. PEG order, predicates, and cuts remain annotations rather than claiming context-free equivalence.
+Add metadata, examples keyed by real rule names, and an attributed `LICENSE.upstream` copy. When a release has a different notice, put its copy in `grammars/<language>/<version>/LICENSE.upstream` for image exports. Reuse an adapter when possible. New adapters need input fixtures, expected IR, and explicit rejection of unsupported syntax. PEG order, predicates, and cuts remain annotations rather than claiming context-free equivalence.
 
 Compare at least ten productions with upstream, verify counts/references, and run simplification equivalence checks. Add runtime example checks and a browser audit, then update README, source notes, and translations.
 

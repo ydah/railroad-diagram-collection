@@ -58,3 +58,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [source notes](docs/SOURCES.md), [Lrama
 ## License
 
 Site code is [MIT](LICENSE). Grammar data retains upstream licenses; attributed copies are kept in `grammars/<language>/LICENSE.upstream` and published on the licenses page.
+
+Downloaded diagrams include the pinned grammar source and full upstream notice in the SVG `metadata` element or the PNG `Copyright` text field. The same text is available from the license link on each grammar page.

@@ -1,6 +1,6 @@
 const STYLE_PROPERTIES = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "stroke-opacity", "opacity", "font-family", "font-size", "font-weight", "font-style", "text-anchor", "dominant-baseline"];
 
-export function serializedSvg(svg) {
+export function serializedSvg(svg, notice) {
   const clone = svg.cloneNode(true);
   const originalNodes = [svg, ...svg.querySelectorAll("*")];
   const clonedNodes = [clone, ...clone.querySelectorAll("*")];
@@ -17,6 +17,11 @@ export function serializedSvg(svg) {
   const heading = document.getElementById(svg.getAttribute("aria-labelledby"));
   if (heading) { clone.removeAttribute("aria-labelledby"); clone.setAttribute("aria-label", heading.textContent.trim()); }
   clone.querySelectorAll('a[href^="#"]').forEach((link) => link.setAttribute("href", new URL(link.getAttribute("href"), location.href).href));
+  if (notice) {
+    const metadata = document.createElementNS(svg.namespaceURI, "metadata");
+    metadata.textContent = notice;
+    clone.prepend(metadata);
+  }
   return new XMLSerializer().serializeToString(clone);
 }
 
@@ -32,8 +37,16 @@ function download(blob, name) {
 }
 
 export async function exportDiagram(svg, name, format) {
+  const noticePath = svg.closest("main").dataset.exportNotice;
+  const response = await fetch(noticePath + (format === "svg" ? ".txt" : ".itxt"));
+  if (!response.ok) throw new Error("Upstream license unavailable");
+  if (format === "svg") {
+    const image = serializedSvg(svg, await response.text());
+    download(new Blob([image], { type: "image/svg+xml;charset=utf-8" }), `${name}.svg`);
+    return;
+  }
+  const notice = await response.blob();
   const blob = new Blob([serializedSvg(svg)], { type: "image/svg+xml;charset=utf-8" });
-  if (format === "svg") { download(blob, `${name}.svg`); return; }
   const url = URL.createObjectURL(blob);
   try {
     const picture = new Image();
@@ -49,6 +62,7 @@ export async function exportDiagram(svg, name, format) {
     context.drawImage(picture, 0, 0, canvas.width, canvas.height);
     const png = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!png) throw new Error("PNG unavailable");
-    download(png, `${name}.png`);
+    // Insert the prepared copyright chunk before the final 12-byte IEND chunk.
+    download(new Blob([png.slice(0, -12), notice, png.slice(-12)], { type: "image/png" }), `${name}.png`);
   } finally { URL.revokeObjectURL(url); }
 }

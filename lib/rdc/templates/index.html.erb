@@ -11,7 +11,7 @@
         <p><%= h(page.meta.dig('description', @locale) || '') %></p>
         <p><%= page.ir['rules'].size %> <%= t('rules') %> / <%= page.ir['terminals'].size %> <%= t('terminals') %></p>
         <p><%= group.map { |entry| %(<a href="#{url("#{entry.language.id}/#{entry.version.id}/")}">#{h(entry.version.id)}</a>) }.join(' / ') %></p>
-        <p class="source"><a href="<%= h(source_url(page)) %>"><%= h(page.version.ref) %></a> / <%= h(page.ir.dig('source', 'committed_at').to_s[0, 10]) %></p>
+        <p class="source"><a href="<%= h(page.source_url) %>"><%= h(page.version.ref) %></a> / <%= h(page.ir.dig('source', 'committed_at').to_s[0, 10]) %></p>
       </article>
     <% end %>
     </div>
