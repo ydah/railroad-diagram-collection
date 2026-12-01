@@ -126,6 +126,30 @@ languages:
       default: true
     - id: '17'
       ref: REL_17_0
+  mysql:
+    name: MySQL
+    frontend: bison_report
+    repo: https://github.com/mysql/mysql-server.git
+    grammar: sql/sql_yacc.yy
+    preprocess:
+    - ruby
+    - "%{rdc_root}/grammars/bison/report.rb"
+    - sql/sql_yacc.yy
+    sparse:
+    - "/sql/sql_yacc.yy"
+    - "/sql/lex.h"
+    - "/LICENSE"
+    tag_pattern: '^mysql-(\d+)\.(\d+)\.0$'
+    notes:
+    - parser_grammar
+    license:
+      name: GPL-2.0-only with MySQL additional linking permission
+      url: https://github.com/mysql/mysql-server/blob/mysql-8.4.0/LICENSE
+      path: LICENSE
+    versions:
+    - id: '8.4'
+      ref: mysql-8.4.0
+      default: true
   mruby:
     name: mruby
     frontend: lrama

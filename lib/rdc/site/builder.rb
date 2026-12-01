@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require "zlib"
 require_relative "../generator"
 require_relative "../ir/analysis"
 require_relative "../ir/simplify"
@@ -10,7 +11,10 @@ require_relative "validator"
 module Rdc
   module Site
     class Builder
-      Page = Struct.new(:language, :version, :ir, :meta, :analysis, :simplified, :raw, :examples, :changes, keyword_init: true)
+      Page = Struct.new(:language, :version, :ir, :meta, :analysis, :simplified, :raw, :examples, :changes, keyword_init: true) do
+        def source_url = language.repo.delete_suffix(".git") + "/blob/" + ir.fetch("source").fetch("commit") + "/" + language.grammar
+        def notice_path = "licenses/#{language.id}/#{version.id}"
+      end
       attr_reader :pages, :translations, :assets
 
       def initialize(manifest, out: "dist", filter: nil)
@@ -122,15 +126,26 @@ module Rdc
           write_json("api/v1/metrics/#{page.language.id}-#{page.version.id}.json", page.analysis.metrics)
           source_file = File.join(Fetcher::CACHE, page.language.id, page.version.id, page.language.license.fetch("path"))
           license_copy = File.join(ROOT, "grammars", page.language.id, "LICENSE.upstream")
-          if File.file?(license_copy)
-            Rdc.write(File.join(@out, "licenses", "#{page.language.id}.txt"), File.read(license_copy, encoding: "UTF-8"))
-          elsif File.file?(source_file)
-            Rdc.write(File.join(@out, "licenses", "#{page.language.id}.txt"), File.read(source_file, encoding: "UTF-8"))
-          else
-            raise "missing upstream license copy: #{page.language.id}; run rdc fetch and retain LICENSE.upstream"
-          end
+          license_copy = source_file unless File.file?(license_copy)
+          raise "missing upstream license copy: #{page.language.id}; run rdc fetch and retain LICENSE.upstream" unless File.file?(license_copy)
+
+          license = File.read(license_copy, encoding: "UTF-8")
+          Rdc.write(File.join(@out, "licenses", "#{page.language.id}.txt"), license)
+          version_copy = File.join(ROOT, "grammars", page.language.id, page.version.id, "LICENSE.upstream")
+          license = File.read(version_copy, encoding: "UTF-8") if File.file?(version_copy)
+          write_export_notice(page, license)
         end
         write_json("api/v1/search/index.json", entries)
+      end
+
+      def write_export_notice(page, license)
+        notice = "#{page.language.name} #{page.version.id} (#{page.version.ref})\n#{page.source_url}\n#{page.language.license.fetch('name')}\n\n#{license}"
+        path = File.join(@out, page.notice_path)
+        Rdc.write(path + ".txt", notice)
+        # PNG iTXt with an uncompressed UTF-8 value, empty language tag and translated keyword.
+        payload = "Copyright\0\0\0\0\0" + notice
+        chunk = "iTXt" + payload
+        Rdc.write(path + ".itxt", [payload.bytesize].pack("N") + chunk.b + [Zlib.crc32(chunk)].pack("N"))
       end
 
       def build_locale(locale)

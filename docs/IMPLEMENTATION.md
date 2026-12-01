@@ -6,7 +6,7 @@ The original design, roadmap, and work procedures are retained in this directory
 |---|---|---|
 | Phase 0: presentation and repository hygiene | Responsive, attributed pages; stable rule URLs; canonical/OGP metadata; MIT license; contribution, issue, and PR templates | `lib/rdc/templates/`, `site/`, root documentation |
 | Phase 1: reproducible acquisition/build | Eight pinned sources, at least two versions each; preparation commands; hashes; offline IR builds; generated Pages artifacts; legacy redirects | `grammars/{manifest,lock}.yml`, `lib/rdc/{fetcher,generator}.rb`, workflows |
-| Phase 2: browsing/accessibility | Native SVG links/history, category TOC/filter, lazy search, themes, scrolling/fit modes, references, paths, internal-rule controls, shortcuts | Browser tests audit all eight current grammars |
+| Phase 2: browsing/accessibility | Native SVG links/history, category TOC/filter, lazy search, themes, scrolling/fit modes, references, paths, internal-rule controls, shortcuts | Browser tests audit all current grammars |
 | Phase 3: grammar data | Schema-checked IR, conservative simplification, readable/original views, BNF, terminal indexes, preview/export, static JSON API | IR equivalence tests, frontend fixture goldens, renderer golden |
 | Phase 4: versions/differences | Two versions per language, adjacent diffs, alternative highlighting, added badges, terminal changes, unified BNF diffs, changelogs, weekly update PR workflow | `lib/rdc/ir/diff.rb`, generated diff pages, `upstream-watch.yml` |
 | Phase 5: content | Six Yacc/Bison languages plus Java/Go ANTLR grammars; EBNF/PEG adapters; shortest derivations; categories/examples; English/Japanese; sitemap/robots/JSON-LD | Metadata/examples, source notes, isolated runtime checks |

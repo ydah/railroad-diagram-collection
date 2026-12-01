@@ -1,0 +1,4 @@
+select_stmt: |
+  SELECT 1 LIMIT 1;
+show_tables_stmt: |
+  SHOW TABLES LIKE 'user%';

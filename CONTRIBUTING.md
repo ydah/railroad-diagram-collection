@@ -4,7 +4,7 @@ Report the language/version, rule URL, expected behavior, and a small example. L
 
 ## Checks
 
-Use Ruby 3.4+, Node.js 24, and Git. GNU Bison 3 is needed for regenerating jq/PostgreSQL (`brew install bison` or `apt-get install bison`); `BISON=/path/to/bison` selects an explicit executable.
+Use Ruby 3.4+, Node.js 24, and Git. GNU Bison 3 is needed for regenerating jq, PostgreSQL, and MySQL grammars (`brew install bison` or `apt-get install bison`); `BISON=/path/to/bison` selects an explicit executable.
 
 ```sh
 bundle install
@@ -20,7 +20,7 @@ npm run lighthouse
 ruby scripts/check_examples.rb
 ```
 
-The last command requires Docker. Examples run in isolated containers without repository credentials, networking, or a writable source mount. CI installs Chromium's system dependencies. Lighthouse selects the largest default grammar page and takes three mobile runs, requiring median scores of 90/100/100/100 for performance/accessibility/best-practices/SEO. Browser tests audit eight grammars, compare diagram pixels in both themes, test navigation and exports, and reject external requests.
+The last command requires Docker. Examples run in isolated containers without repository credentials, networking, or a writable source mount. CI installs Chromium's system dependencies. Lighthouse selects the largest default grammar page and takes three mobile runs, requiring median scores of 90/100/100/100 for performance/accessibility/best-practices/SEO. Browser tests audit each default grammar, compare diagram pixels in both themes, test navigation and exports, and reject external requests.
 
 For intentional visual changes, rebuild, review, then run `bundle exec ruby scripts/update_visual_baseline.rb`. The baseline stores SVG and CSS rather than platform-specific PNGs: Playwright renders current and expected diagrams in the same browser and compares pixels. Review changes to the renderer's `test/fixtures/render.svg` golden separately.
 
@@ -37,7 +37,7 @@ The weekly workflow detects stable releases for tagged sources and opens a PR wi
 
 `bundle exec exe/rdc new-lang <id>` creates a starter entry. Fill in the source, grammar path, sparse paths, frontend, start rule, version, and verified file-level license. Preparation commands are argument arrays; `{root}` refers to a checked-in script.
 
-Add metadata, examples keyed by real rule names, and an attributed `LICENSE.upstream` copy. Reuse an adapter when possible. New adapters need input fixtures, expected IR, and explicit rejection of unsupported syntax. PEG order, predicates, and cuts remain annotations rather than claiming context-free equivalence.
+Add metadata, examples keyed by real rule names, and an attributed `LICENSE.upstream` copy. When a release has a different notice, put its copy in `grammars/<language>/<version>/LICENSE.upstream` for image exports. Reuse an adapter when possible. New adapters need input fixtures, expected IR, and explicit rejection of unsupported syntax. PEG order, predicates, and cuts remain annotations rather than claiming context-free equivalence.
 
 Compare at least ten productions with upstream, verify counts/references, and run simplification equivalence checks. Add runtime example checks and a browser audit, then update README, source notes, and translations.
 
