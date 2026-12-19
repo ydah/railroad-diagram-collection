@@ -9,7 +9,7 @@
     "lighthouse": "node scripts/check_performance.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.63.0",
     "html-validate": "11.16.1",
     "lighthouse": "13.5.0"
