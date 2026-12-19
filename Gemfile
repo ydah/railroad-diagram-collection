@@ -8,4 +8,4 @@ gem "nokogiri", "~> 1.19"
 gem "json_schemer", "~> 2.5"
 gem "rake", "~> 13.4"
 gem "webrick", "~> 1.9"
-gem "minitest", "~> 5.27", group: :test
+gem "minitest", "~> 6.1", group: :test
