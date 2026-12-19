@@ -159,7 +159,8 @@ languages:
     - "/mrbgems/mruby-compiler/core/parse.y"
     - "/LICENSE"
     - "/include/mruby.h"
-    tag_pattern: "^(\\d+)\\.(\\d+)\\.0$"
+    # mruby 4.1 switched to Prism and no longer ships parse.y.
+    tag_pattern: '^(?=[1-3]\.|4\.0\.)(\d+)\.(\d+)\.0$'
     notes:
     - parser_grammar
     license:
