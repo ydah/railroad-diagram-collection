@@ -47,9 +47,11 @@ languages:
       url: https://github.com/php/php-src/blob/php-8.5.0/Zend/LICENSE
       path: Zend/LICENSE
     versions:
+    - id: '8.6'
+      ref: php-8.6.0
+      default: true
     - id: '8.5'
       ref: php-8.5.0
-      default: true
     - id: '8.4'
       ref: php-8.4.0
   perl:
@@ -121,9 +123,11 @@ languages:
       url: https://github.com/postgres/postgres/blob/REL_18_0/COPYRIGHT
       path: COPYRIGHT
     versions:
+    - id: '19'
+      ref: REL_19_0
+      default: true
     - id: '18'
       ref: REL_18_0
-      default: true
     - id: '17'
       ref: REL_17_0
   mysql:
@@ -139,7 +143,7 @@ languages:
     - "/sql/sql_yacc.yy"
     - "/sql/lex.h"
     - "/LICENSE"
-    tag_pattern: '^mysql-(\d+)\.(\d+)\.0$'
+    tag_pattern: "^mysql-(\\d+)\\.(\\d+)\\.0$"
     notes:
     - parser_grammar
     license:
@@ -147,9 +151,11 @@ languages:
       url: https://github.com/mysql/mysql-server/blob/mysql-8.4.0/LICENSE
       path: LICENSE
     versions:
+    - id: '26.10'
+      ref: mysql-26.10.0
+      default: true
     - id: '8.4'
       ref: mysql-8.4.0
-      default: true
   mruby:
     name: mruby
     frontend: lrama
@@ -159,8 +165,7 @@ languages:
     - "/mrbgems/mruby-compiler/core/parse.y"
     - "/LICENSE"
     - "/include/mruby.h"
-    # mruby 4.1 switched to Prism and no longer ships parse.y.
-    tag_pattern: '^(?=[1-3]\.|4\.0\.)(\d+)\.(\d+)\.0$'
+    tag_pattern: "^(?=[1-3]\\.|4\\.0\\.)(\\d+)\\.(\\d+)\\.0$"
     notes:
     - parser_grammar
     license:
