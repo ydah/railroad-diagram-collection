@@ -103,6 +103,9 @@ section.rule:target { border-top-color: var(--focus); }
 .rule-figure { margin: .5rem 0 1rem; min-width: 0; }
 .diagram-scroll { max-width: 100%; overflow: auto; padding: .2rem; border-radius: 3px; background: var(--bg); }
 .diagram-scroll > svg { display: block; max-width: none; height: auto; margin: 0; }
+section.rule > figure[data-placeholder] { display: none; }
+:root[data-js] section.rule > figure[data-placeholder] { display: block; }
+:root[data-js] section.rule > noscript { display: none; }
 :root[data-width="fit"] .diagram-scroll > svg { width: 100%; height: auto; }
 .rr, .railroad-diagram { background: var(--bg); }
 :is(.rr, .railroad-diagram) path { stroke: var(--rr-line); stroke-width: 3; fill: none; }
@@ -236,18 +239,18 @@ kbd { font: .9rem var(--mono); border: 1px solid var(--border); border-bottom-wi
 <path d="M20 21v20m10 -20v20m-10 -10h20"></path></g><g>
 <path d="M40 31h20"></path><g class="terminal  alt" data-alt="0" data-term="item">
 <rect height="22" rx="10" ry="10" width="54" x="60" y="20"></rect><text x="87" y="35" textLength="34" lengthAdjust="spacingAndGlyphs">item</text><title>item</title></g><path d="M114 31h20"></path><path d="M40 31a10 10 0 0 1 10 10a10 10 0 0 0 10 10"></path><g class="alt" data-alt="1">
-<path d="M60 51h54"></path></g><path d="M114 51a10 10 0 0 0 10 -10a10 10 0 0 1 10 -10"></path></g><path d="M 134 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg><svg class="rr railroad-diagram" height="71" viewBox="0 0 289 71" width="289" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="h-r-program">
+<path d="M60 51h54"></path></g><path d="M114 51a10 10 0 0 0 10 -10a10 10 0 0 1 10 -10"></path></g><path d="M 134 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg><svg class="rr railroad-diagram" height="71" viewBox="0 0 309 71" width="309" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="h-r-program">
 <g transform="translate(0.5 0.5)">
 <g>
-<path d="M20 30v20m10 -20v20m-10 -10h20"></path></g><g>
+<path d="M20 30v20m10 -20v20m-10 -10h20"></path></g><path d="M40 40h10"></path><g>
 <a href="#r-top_stmts" class="rr-nt" data-rule="top_stmts" aria-label="Go to rule top_stmts"><g class="non-terminal ">
-<rect height="22" width="96.5" x="40" y="29"></rect><text x="88.5" y="44" textLength="76.5" lengthAdjust="spacingAndGlyphs">top_stmts</text></g></a><path d="M136.5 40h10"></path><g>
-<path d="M146.5 40a10 10 0 0 0 10 -10a10 10 0 0 1 10 -10"></path><g>
-<path d="M166.5 20h62.5"></path></g><path d="M229 20a10 10 0 0 1 10 10a10 10 0 0 0 10 10"></path><path d="M146.5 40h20"></path><a href="#r-terms" class="rr-nt" data-rule="terms" aria-label="Go to rule terms"><g class="non-terminal ">
-<rect height="22" width="62.5" x="166.5" y="29"></rect><text x="198" y="44" textLength="42.5" lengthAdjust="spacingAndGlyphs">terms</text></g></a><path d="M229 40h20"></path></g></g><path d="M 249 40 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg><svg class="rr railroad-diagram" height="62" viewBox="0 0 250.5 62" width="250.5" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="h-r-defn_head">
+<rect height="22" width="96.5" x="50" y="29"></rect><text x="98.5" y="44" textLength="76.5" lengthAdjust="spacingAndGlyphs">top_stmts</text></g></a><path d="M146.5 40h10"></path><g>
+<path d="M156.5 40a10 10 0 0 0 10 -10a10 10 0 0 1 10 -10"></path><g>
+<path d="M176.5 20h62.5"></path></g><path d="M239 20a10 10 0 0 1 10 10a10 10 0 0 0 10 10"></path><path d="M156.5 40h20"></path><a href="#r-terms" class="rr-nt" data-rule="terms" aria-label="Go to rule terms"><g class="non-terminal ">
+<rect height="22" width="62.5" x="176.5" y="29"></rect><text x="208" y="44" textLength="42.5" lengthAdjust="spacingAndGlyphs">terms</text></g></a><path d="M239 40h20"></path></g></g><path d="M259 40h10"></path><path d="M 269 40 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg><svg class="rr railroad-diagram" height="62" viewBox="0 0 270.5 62" width="270.5" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="h-r-defn_head">
 <g transform="translate(0.5 0.5)">
 <g>
-<path d="M20 21v20m10 -20v20m-10 -10h20"></path></g><g>
+<path d="M20 21v20m10 -20v20m-10 -10h20"></path></g><path d="M40 31h10"></path><g>
 <a href="#r-k_def" class="rr-nt" data-rule="k_def" aria-label="Go to rule k_def"><g class="non-terminal ">
-<rect height="22" width="62.5" x="40" y="20"></rect><text x="71.5" y="35" textLength="42.5" lengthAdjust="spacingAndGlyphs">k_def</text></g></a><path d="M102.5 31h10"></path><path d="M112.5 31h10"></path><a href="#r-def_name" class="rr-nt" data-rule="def_name" aria-label="Go to rule def_name"><g class="non-terminal ">
-<rect height="22" width="88" x="122.5" y="20"></rect><text x="166.5" y="35" textLength="68" lengthAdjust="spacingAndGlyphs">def_name</text></g></a></g><path d="M 210.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></body></html>
+<rect height="22" width="62.5" x="50" y="20"></rect><text x="81.5" y="35" textLength="42.5" lengthAdjust="spacingAndGlyphs">k_def</text></g></a><path d="M112.5 31h10"></path><path d="M122.5 31h10"></path><a href="#r-def_name" class="rr-nt" data-rule="def_name" aria-label="Go to rule def_name"><g class="non-terminal ">
+<rect height="22" width="88" x="132.5" y="20"></rect><text x="176.5" y="35" textLength="68" lengthAdjust="spacingAndGlyphs">def_name</text></g></a></g><path d="M220.5 31h10"></path><path d="M 230.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg></body></html>
