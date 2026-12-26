@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "html-validate": "11.28.0",
     "lighthouse": "13.8.0"
   }
